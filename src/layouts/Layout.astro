@@ -65,6 +65,7 @@ const lang = getLangFromUrl(Astro.url);
         --site-muted: #505763;
         --site-line: #dcdad4;
         --site-glass: rgb(250 249 246 / 94%);
+        --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
       }
       :root.dark {
         color-scheme: dark;
@@ -90,11 +91,59 @@ const lang = getLangFromUrl(Astro.url);
         outline: 2px solid #3777cf;
         outline-offset: 3px;
       }
+      @media (prefers-reduced-motion: no-preference) {
+        .reveal {
+          opacity: 0;
+          translate: 0 20px;
+          transition:
+            opacity 0.7s var(--ease-out-expo),
+            translate 0.7s var(--ease-out-expo);
+          will-change: opacity, translate;
+        }
+        .reveal.is-visible {
+          opacity: 1;
+          translate: 0 0;
+        }
+        .reveal-group > .reveal:nth-child(1) { transition-delay: 0.05s; }
+        .reveal-group > .reveal:nth-child(2) { transition-delay: 0.12s; }
+        .reveal-group > .reveal:nth-child(3) { transition-delay: 0.19s; }
+        .reveal-group > .reveal:nth-child(4) { transition-delay: 0.26s; }
+        .reveal-group > .reveal:nth-child(5) { transition-delay: 0.33s; }
+        .reveal-group > .reveal:nth-child(6) { transition-delay: 0.40s; }
+      }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
         }
       }
     </style>
+    <script>
+      document.addEventListener("astro:page-load", () => {
+        const revealElements = document.querySelectorAll<HTMLElement>(".reveal");
+        if (revealElements.length === 0) return;
+
+        if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          revealElements.forEach((el) => el.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          },
+          {
+            threshold: 0.1,
+            rootMargin: "0px 0px -40px 0px",
+          }
+        );
+
+        revealElements.forEach((el) => observer.observe(el));
+        document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+      });
+    </script>
   </body>
 </html>

@@ -40,9 +40,24 @@ const onBlog = Astro.url.pathname.includes("/blog");
     position: sticky;
     top: 0;
     z-index: 30;
-    border-bottom: 1px solid var(--site-line);
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    transition:
+      background-color 0.3s ease,
+      backdrop-filter 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .site-header.is-scrolled {
+    border-bottom-color: var(--site-line);
     background: var(--site-glass);
     backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 28px rgb(25 28 36 / 7%);
+  }
+  :global(:root.dark) .site-header.is-scrolled {
+    border-bottom-color: rgb(255 255 255 / 9%);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 28%);
   }
   nav {
     position: relative;
@@ -161,6 +176,12 @@ const onBlog = Astro.url.pathname.includes("/blog");
         menu.querySelector("summary")?.focus();
       }
     }, { signal });
+
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 24);
+    };
+    window.addEventListener("scroll", onScroll, { signal, passive: true });
+    onScroll();
 
     const links = header.querySelectorAll<HTMLElement>("[data-nav-section]");
     const observer = new IntersectionObserver((entries) => {

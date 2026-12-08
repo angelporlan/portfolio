@@ -205,11 +205,11 @@ const PROJECTS_EN = [
 const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
 ---
 
-<div class="flex flex-col gap-y-6">
+<div class="flex flex-col gap-y-6 reveal-group">
   {
     PROJECTS.map(
       ({ featured, image, imageAlt, hasPaperPlane, title, subtitle, description, highlights, tags, link, github, caseStudy, isMockup }) => (
-        <article class:list={["project-card", { featured }]}>
+        <article class:list={["project-card reveal", { featured }]}>
           {isMockup || title.includes("Autonomous Software Factory") ? (
             /* Autonomous Software Factory: Always 1 column layout for maximum breathing room */
             <div class="flex flex-col gap-6 w-full">
