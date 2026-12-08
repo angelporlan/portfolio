@@ -8,13 +8,17 @@ lang: "es"
 draft: false
 translation: "2026-10-04/choosing-model-cost-latency-quality"
 cover: "./cover-es.png"
+artwork: "./model-balance.webp"
 ---
 
 Cada lanzamiento de un modelo vuelve a plantear la misma decisión: si merece la pena cambiar el que usa mi aplicación. Una respuesta rápida en una conversación no resuelve esa pregunta para un producto que valida datos, genera explicaciones y debe manejar fallos.
 
 En Matchply necesito comparar el resultado completo de una tarea. El coste de un intento fallido y el tiempo de corregirlo también forman parte de lo que pago por obtener un resultado útil.
 
-![Coste, latencia y calidad son tres criterios distintos para escoger un modelo.](./cover-es.png)
+<figure class="concept-figure">
+<ul><li>Coste</li><li>Latencia</li><li>Calidad</li></ul>
+<figcaption>Coste, latencia y calidad son tres criterios distintos para escoger un modelo.</figcaption>
+</figure>
 
 ## Lo que dice el lanzamiento
 

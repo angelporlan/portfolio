@@ -1,0 +1,110 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Layout from "@/layouts/Layout.astro";
+import { useTranslatedPath } from "@/i18n/utils";
+import "../styles/journal.css";
+
+interface Props { post: CollectionEntry<"blog"> }
+const { post } = Astro.props;
+const { title, date, subtitle, publishedAt, translation, tags, artwork, lang } = post.data;
+const es = lang === "es";
+const { Content, headings } = await post.render();
+const sections = headings.filter(heading => heading.depth === 2);
+const formatDate = (d: Date) => d.toLocaleDateString(lang, { dateStyle: "long", timeZone: "UTC" });
+const translatedUrl = translation ? `${es ? "/en" : ""}/blog/${translation}` : undefined;
+const tocTitle = es ? "En este artículo" : "In this article";
+---
+<Layout title={`${title} · ${es ? "Blog de Ángel Porlán" : "Ángel Porlán’s Blog"}`} description={subtitle} translatedUrl={translatedUrl}>
+  <main class="journal article-page">
+    <a class="back-link" href={useTranslatedPath(lang)("/blog")}>← {es ? "Volver al blog" : "Back to the blog"}</a>
+    <article>
+      <header class:list={["article-head", { illustrated: artwork }]}>
+        <div>
+          <div class="journal-meta article-tags"><span class="ink-dot"></span>{tags.join(" / ")}</div>
+          <h1>{title}</h1>
+          <p class="standfirst">{subtitle}</p>
+          <div class="byline">
+            <strong>Ángel Porlán</strong>
+            {publishedAt ? <span data-retrospective>
+              {es ? "Serie retrospectiva · Entrega del " : "Retrospective series · Issue dated "}
+              <time datetime={date.toISOString()}>{formatDate(date)}</time> · {es ? "Publicada el " : "Published on "}
+              <time datetime={publishedAt.toISOString()}>{formatDate(publishedAt)}</time>
+            </span> : <time datetime={date.toISOString()}>{formatDate(date)}</time>}
+          </div>
+        </div>
+        {artwork && <Image class="article-art" src={artwork} widths={[440, 720, 1000]} sizes="(max-width: 760px) 94vw, 420px" alt="" loading="eager" />}
+      </header>
+      <div class="reading-layout">
+        {sections.length > 0 && <aside>
+          <details class="contents">
+            <summary>{tocTitle}</summary>
+            <nav aria-label={tocTitle}>{sections.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>
+          </details>
+        </aside>}
+        <div class="prose-content"><Content /></div>
+      </div>
+    </article>
+    <dialog class="image-viewer" aria-label={es ? "Imagen ampliada" : "Enlarged image"}>
+      <button type="button" autofocus>{es ? "Cerrar" : "Close"} <span aria-hidden="true">×</span></button>
+      <img alt="" />
+    </dialog>
+  </main>
+</Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const page = document.querySelector<HTMLElement>(".article-page");
+    if (!page) return;
+    const dialog = page.querySelector<HTMLDialogElement>(".image-viewer")!;
+    const preview = dialog.querySelector("img")!;
+    for (const img of page.querySelectorAll<HTMLImageElement>(".prose-content img")) {
+      if (img.closest("a, button")) continue;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "zoom-image";
+      const label = document.documentElement.lang === "es" ? "Ampliar imagen" : "Enlarge image";
+      button.setAttribute("aria-label", img.alt ? label + " · " + img.alt : label);
+      img.before(button);
+      button.append(img);
+      button.addEventListener("click", () => {
+        preview.src = img.currentSrc || img.src;
+        preview.alt = img.alt;
+        dialog.showModal();
+      });
+    }
+    dialog.addEventListener("click", () => dialog.close());
+
+    const contents = page.querySelector<HTMLDetailsElement>(".contents");
+    if (!contents) return;
+    const desktop = matchMedia("(min-width: 900px)");
+    const fitContents = () => { contents.open = desktop.matches; };
+    fitContents();
+    desktop.addEventListener("change", fitContents);
+    const links = contents.querySelectorAll("nav a");
+    const headings = [...page.querySelectorAll<HTMLElement>(".prose-content h2")];
+    let frame = 0;
+    function updateSection() {
+      frame = 0;
+      let active = headings[0];
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > 140) break;
+        active = heading;
+      }
+      links.forEach(link => {
+        if (link.getAttribute("href") === "#" + active?.id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(updateSection);
+    }
+    updateSection();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("astro:before-swap", () => {
+      desktop.removeEventListener("change", fitContents);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    }, { once: true });
+  });
+</script>

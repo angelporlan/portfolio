@@ -1,0 +1,66 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import BlogCard from "./BlogCard.astro";
+import "../styles/journal.css";
+
+interface Props { lang: "es" | "en" }
+const { lang } = Astro.props;
+const es = lang === "es";
+const description = es
+  ? "Notas de Ángel Porlán sobre el software que construye, las decisiones que toma y lo que aprende al llevarlo a producción."
+  : "Ángel Porlán’s notes on the software he builds, the decisions behind it and what he learns in production.";
+const posts = (await getCollection("blog", ({ data }) => !data.draft && data.lang === lang))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const tags = [...new Set(posts.flatMap(post => post.data.tags))].sort((a, b) => a.localeCompare(b, lang));
+---
+<Layout title="Blog · Ángel Porlán" description={description}>
+  <main class="journal journal-index">
+    <header class="masthead">
+      <div class="journal-meta"><span class="ink-dot"></span> Blog <span aria-hidden="true">/</span> Ángel Porlán</div>
+      <h1>{es ? "Cuaderno de" : "Engineering"} <em>{es ? "ingeniería" : "notes"}</em></h1>
+      <p>{es ? "Lo que aprendo construyendo software, probando modelos y llevando productos a producción." : "What I learn building software, testing models and shipping products."}</p>
+    </header>
+    {posts.length > 0 ? (
+      <section aria-label={es ? "Artículos" : "Articles"}>
+        <div class="archive-tools">
+          <span role="status" class="journal-meta" data-count data-one={es ? "artículo" : "article"} data-many={es ? "artículos" : "articles"}>
+            {posts.length} {es ? "artículos" : "articles"}
+          </span>
+          <label class="tag-filter">
+            <span class="sr-only">{es ? "Filtrar por tema" : "Filter by topic"}</span>
+            <select id="journal-topic">
+              <option value="">{es ? "Todos los temas" : "All topics"}</option>
+              {tags.map(tag => <option value={tag}>{tag}</option>)}
+            </select>
+          </label>
+        </div>
+        <div class="archive-grid">
+          {posts.map((post, index) => <BlogCard post={post} variant={index === 0 ? "lead" : index < 3 ? "feature" : "row"} />)}
+        </div>
+      </section>
+    ) : <p>{es ? "Pronto habrá nuevos artículos." : "New articles are coming soon."}</p>}
+  </main>
+</Layout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const filter = document.querySelector<HTMLSelectElement>("#journal-topic");
+    const count = document.querySelector<HTMLElement>("[data-count]");
+    const grid = document.querySelector<HTMLElement>(".archive-grid");
+    if (!filter || !count || !grid) return;
+    const cards = grid.querySelectorAll<HTMLElement>("[data-tags]");
+    function update() {
+      const tag = filter!.value;
+      grid!.classList.toggle("filtered", Boolean(tag));
+      let total = 0;
+      for (const card of cards) {
+        card.hidden = Boolean(tag) && !JSON.parse(card.dataset.tags!).includes(tag);
+        if (!card.hidden) total++;
+      }
+      count!.textContent = total + " " + (total === 1 ? count!.dataset.one : count!.dataset.many);
+    }
+    filter.addEventListener("change", update);
+    update();
+  });
+</script>

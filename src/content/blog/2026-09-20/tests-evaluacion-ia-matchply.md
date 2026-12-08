@@ -14,7 +14,10 @@ En Matchply, una respuesta convincente de la IA puede acabar convertida en una p
 
 Para esta entrega he tomado como referencia el [estado del repositorio del 20 de septiembre](https://github.com/angelporlan/Matchply/tree/0eed07372330642fc6d0ff4c4bf83afeb6adbc33). Así puedo hablar de comprobaciones que ya existían en esa fecha y distinguirlas de mejoras posteriores.
 
-![Una entrada pasa por un contrato antes de convertirse en un resultado del producto.](./cover-es.png)
+<figure class="concept-figure">
+<ol><li>Entrada</li><li>Contrato</li><li>Resultado</li></ol>
+<figcaption>Una entrada pasa por un contrato antes de convertirse en un resultado del producto.</figcaption>
+</figure>
 
 ## Una puntuación ausente no es una puntuación media
 

@@ -14,7 +14,10 @@ When an AI misinterprets a task, adding another rule is an easy reaction. Then c
 
 I want context to help locate the right decision. That requires a structure I can maintain: what remains stable, what belongs to the current task, and where the up-to-date evidence lives.
 
-![Repository, context and task: instructions connect project knowledge to specific work.](./cover-en.png)
+<figure class="concept-figure">
+<ol><li>Repository</li><li>Context</li><li>Task</li></ol>
+<figcaption>Repository, context and task: instructions connect project knowledge to specific work.</figcaption>
+</figure>
 
 ## The announcement and its limits
 

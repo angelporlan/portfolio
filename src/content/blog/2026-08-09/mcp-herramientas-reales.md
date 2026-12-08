@@ -14,7 +14,10 @@ Un agente puede explicar qué haría con una candidatura. Para consultar sus dat
 
 MCP ofrece una forma común de conectar esas capacidades. Adoptar el protocolo no termina el diseño de la integración; permite empezar desde un lenguaje compartido.
 
-![Un cliente se comunica mediante MCP con un servicio: el servicio conserva sus reglas de acceso y negocio.](./cover-es.png)
+<figure class="concept-figure">
+<ol><li>Cliente</li><li>MCP</li><li>Servicio</li></ol>
+<figcaption>Un cliente se comunica mediante MCP con un servicio: el servicio conserva sus reglas de acceso y negocio.</figcaption>
+</figure>
 
 ## Qué cambió el 28 de julio
 

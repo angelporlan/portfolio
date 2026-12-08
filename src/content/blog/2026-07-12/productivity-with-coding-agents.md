@@ -14,7 +14,10 @@ Once several agents are working, counting changes becomes easy. Establishing whe
 
 After experimenting with orchestration, my next question was how to judge the work. A productivity improvement needs to include what happens after code generation: reading, testing, integration and maintenance.
 
-![Change, review and delivery are separate moments in the productivity of a coding agent.](./cover-en.png)
+<figure class="concept-figure">
+<ol><li>Change</li><li>Review</li><li>Delivery</li></ol>
+<figcaption>Change, review and delivery are separate moments in the productivity of a coding agent.</figcaption>
+</figure>
 
 ## The evidence behind the question
 

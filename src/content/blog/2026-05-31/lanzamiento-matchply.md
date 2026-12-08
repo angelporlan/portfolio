@@ -15,7 +15,10 @@ Esa idea se convirtió en Matchply. Y hoy está corriendo en producción, con us
 
 Esto es lo que hizo falta para llegar aquí.
 
-![Optimización de CV en tiempo real con IA en Matchply](./downloaded.gif)
+<figure>
+<video controls playsinline preload="none" width="1152" height="648" poster="/blog-media/matchply-demo.webp" aria-label="Optimización de CV en tiempo real con IA en Matchply" src="/blog-media/matchply-demo.mp4"></video>
+<figcaption>Optimización de CV en tiempo real con IA en Matchply</figcaption>
+</figure>
 
 ## El problema que vale la pena resolver
 

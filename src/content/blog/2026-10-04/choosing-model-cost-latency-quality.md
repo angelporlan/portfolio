@@ -8,13 +8,17 @@ lang: "en"
 draft: false
 translation: "2026-10-04/elegir-modelo-coste-latencia-calidad"
 cover: "./cover-en.png"
+artwork: "./model-balance.webp"
 ---
 
 Every model release raises the same decision: whether the application should switch. A fast response in a chat does not answer that question for a product that validates data, generates explanations and handles failures.
 
 In Matchply, I need to compare a complete task. Failed attempts and correction time are part of the cost of obtaining a useful result.
 
-![Cost, latency and quality are separate criteria for choosing a model.](./cover-en.png)
+<figure class="concept-figure">
+<ul><li>Cost</li><li>Latency</li><li>Quality</li></ul>
+<figcaption>Cost, latency and quality are separate criteria for choosing a model.</figcaption>
+</figure>
 
 ## What the launch establishes
 

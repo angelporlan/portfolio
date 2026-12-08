@@ -14,7 +14,10 @@ Después de poner varios agentes a trabajar, contar cambios se vuelve fácil. En
 
 Mi siguiente pregunta después de experimentar con la orquestación fue cómo juzgar ese trabajo. Para mí, una mejora de productividad tiene que incluir lo que ocurre después de generar código: leerlo, probarlo, integrarlo y mantenerlo.
 
-![Del cambio a la revisión y a la entrega: tres momentos diferentes para medir productividad.](./cover-es.png)
+<figure class="concept-figure">
+<ol><li>Cambio</li><li>Revisión</li><li>Entrega</li></ol>
+<figcaption>Del cambio a la revisión y a la entrega: tres momentos diferentes para medir productividad.</figcaption>
+</figure>
 
 ## La evidencia que abrió la conversación
 

@@ -1,63 +1,26 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { getLangFromUrl, useTranslatedPath } from "../i18n/utils";
 import { Image } from "astro:assets";
+import { useTranslatedPath } from "@/i18n/utils";
 
-interface Props {
-  post: CollectionEntry<"blog">;
-}
-
-const { post } = Astro.props;
-const lang = getLangFromUrl(Astro.url);
-const translatePath = useTranslatedPath(lang);
-
-const formattedDate = post.data.date.toLocaleDateString(lang === "es" ? "es-ES" : "en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
+interface Props { post: CollectionEntry<"blog">; variant: "lead" | "feature" | "row" }
+const { post, variant } = Astro.props;
+const { title, date, subtitle, tags, lang } = post.data;
+const cover = post.data.artwork ?? post.data.cover;
+const href = useTranslatedPath(lang)(`/blog/${post.slug}`);
+const formattedDate = date.toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 ---
-
-<article
-  class="group relative flex flex-col justify-between p-6 rounded-2xl border border-gray-200/50 dark:border-gray-800/50 bg-white/40 dark:bg-gray-900/30 backdrop-blur-md shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-blue-500/50 dark:hover:border-blue-500/50 hover:bg-white/60 dark:hover:bg-gray-900/50"
-  data-tags={post.data.tags.join(",")}
->
-  <a href={translatePath(`/blog/${post.slug}`)} class="flex flex-col h-full justify-between w-full">
-    <div>
-      {post.data.cover && (
-        <div class="mb-4 overflow-hidden rounded-xl aspect-[16/9] w-full">
-          <Image
-            src={post.data.cover}
-            alt={post.data.title}
-            width={600}
-            height={337}
-            class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-          />
-        </div>
-      )}
-      <div class="flex flex-wrap gap-x-2 gap-y-1.5 mb-4">
-        {
-          post.data.tags.map((tag) => (
-            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100/50 dark:border-blue-900/30">
-              {tag}
-            </span>
-          ))
-        }
-      </div>
-      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors duration-200 line-clamp-2">
-        {post.data.title}
-      </h3>
-      <p class="text-sm text-gray-600 dark:text-gray-400 mt-2 line-clamp-3 leading-relaxed">
-        {post.data.subtitle}
-      </p>
+<article class:list={["entry", variant]} data-tags={JSON.stringify(tags)}>
+  <a href={href} class="entry-link">
+    {variant !== "row" && cover && <div class="entry-art">
+      <Image src={cover} alt="" widths={[420, 700, 1000]} sizes="(max-width: 700px) 94vw, 560px" loading={variant === "lead" ? "eager" : "lazy"} decoding="async" />
+    </div>}
+    <div class="entry-body">
+      <div class="journal-meta"><span class="entry-topic">{tags[0]}</span><time datetime={date.toISOString()}>{formattedDate}</time></div>
+      <h2>{title}</h2>
+      <p>{subtitle}</p>
+      {variant === "lead" && <span class="read-link">{lang === "es" ? "Leer artículo" : "Read article"} <span aria-hidden="true">→</span></span>}
     </div>
-    <div class="mt-6 flex flex-row items-center justify-between w-full text-xs text-gray-500 dark:text-gray-400">
-      <time datetime={post.data.date.toISOString()}>
-        {formattedDate}
-      </time>
-      <span class="inline-flex items-center gap-1 font-semibold text-blue-500 dark:text-blue-400 group-hover:translate-x-1 transition-transform duration-200">
-        {lang === "es" ? "Leer artículo" : "Read post"} &rarr;
-      </span>
-    </div>
+    {variant === "row" && <span class="row-arrow" aria-hidden="true">↗</span>}
   </a>
 </article>

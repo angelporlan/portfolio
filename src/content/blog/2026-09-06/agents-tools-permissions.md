@@ -14,7 +14,10 @@ A tool changes the scope of an AI conversation. The model can now query records,
 
 When I use agents in development, I want to explain what they can do and which identity they use. Instructions guide work; technical boundaries determine which actions execute.
 
-![Permissions between the model and its tools must be independent of instructions inside incoming data.](./cover-en.png)
+<figure class="concept-figure">
+<ol><li>Model</li><li>Permissions</li><li>Tool</li></ol>
+<figcaption>Permissions between the model and its tools must be independent of instructions inside incoming data.</figcaption>
+</figure>
 
 ## What happened in evaluation environments
 

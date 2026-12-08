@@ -14,7 +14,10 @@ Una herramienta cambia el alcance de una conversación con IA. El modelo ya no s
 
 Cuando incorporo agentes al desarrollo, quiero poder explicar qué pueden hacer y con qué identidad. Una instrucción ayuda a orientar el trabajo; los límites técnicos determinan qué acciones llegan a ejecutarse.
 
-![Entre el modelo y la herramienta debe existir un control de permisos independiente del texto que recibe.](./cover-es.png)
+<figure class="concept-figure">
+<ol><li>Modelo</li><li>Permisos</li><li>Herramienta</li></ol>
+<figcaption>Entre el modelo y la herramienta debe existir un control de permisos independiente del texto que recibe.</figcaption>
+</figure>
 
 ## Qué ocurrió en los entornos de evaluación
 

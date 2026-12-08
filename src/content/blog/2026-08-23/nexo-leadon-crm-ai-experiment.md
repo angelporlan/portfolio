@@ -14,7 +14,10 @@ Nexo began as an experiment for ideas I would later take into LeadOn. I wanted t
 
 **As this retrospective is published, LeadOn is already a paid AI CRM SaaS and its code is private.** That is the later state of the product. This August issue focuses on the Nexo experiment and what it can teach before building a commercial version.
 
-![Nexo, lessons and LeadOn: the prototype is an exploration stage, separate from the commercial product.](./cover-en.png)
+<figure class="concept-figure">
+<ol><li>Nexo</li><li>Lessons</li><li>LeadOn</li></ol>
+<figcaption>Nexo, lessons and LeadOn: the prototype is an exploration stage, separate from the commercial product.</figcaption>
+</figure>
 
 ## The experiment I can show
 

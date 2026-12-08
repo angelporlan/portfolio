@@ -8,13 +8,17 @@ lang: "en"
 draft: false
 translation: "2026-10-18/recuperar-control-codigo-matchply"
 cover: "./cover-en.png"
+artwork: "./untangled-code.webp"
 ---
 
 Matchply grew with AI assistance until I had to face an uncomfortable question: how much of the product could I explain without asking the agent for another interpretation?
 
 Some code was beyond what I understood well enough to change confidently. I began removing, simplifying and progressing in stages. Regaining control meant connecting a user need to the pieces implementing it and to evidence that they still worked.
 
-![Reduce, understand and grow: three stages in maintaining Matchply.](./cover-en.png)
+<figure class="concept-figure">
+<ol><li>Reduce</li><li>Understand</li><li>Grow</li></ol>
+<figcaption>Reduce, understand and grow: three stages in maintaining Matchply.</figcaption>
+</figure>
 
 ## Know what I am maintaining
 

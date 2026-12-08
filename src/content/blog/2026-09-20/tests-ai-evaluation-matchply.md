@@ -14,7 +14,10 @@ In Matchply, a persuasive AI response can become a score or a recommendation vis
 
 This issue uses the [repository state of September 20](https://github.com/angelporlan/Matchply/tree/0eed07372330642fc6d0ff4c4bf83afeb6adbc33) as its reference. It describes checks already present by that date, separately from later improvements.
 
-![An input passes through a contract before becoming a product result.](./cover-en.png)
+<figure class="concept-figure">
+<ol><li>Input</li><li>Contract</li><li>Result</li></ol>
+<figcaption>An input passes through a contract before becoming a product result.</figcaption>
+</figure>
 
 ## A missing score is not an average score
 

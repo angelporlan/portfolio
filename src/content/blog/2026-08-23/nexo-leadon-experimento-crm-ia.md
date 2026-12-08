@@ -14,7 +14,10 @@ Nexo nació como una prueba para explorar ideas que después llevaría a LeadOn.
 
 **Al recuperar esta serie, LeadOn ya es un SaaS de CRM con IA y usuarios de pago, y su código es privado.** Ese es el estado posterior del producto. Esta entrega de agosto se centra en el experimento Nexo y en lo que permite aprender antes de construir una versión comercial.
 
-![Nexo, sus aprendizajes y LeadOn: el prototipo es una etapa de exploración, no el producto comercial.](./cover-es.png)
+<figure class="concept-figure">
+<ol><li>Nexo</li><li>Aprendizajes</li><li>LeadOn</li></ol>
+<figcaption>Nexo, sus aprendizajes y LeadOn: el prototipo es una etapa de exploración, no el producto comercial.</figcaption>
+</figure>
 
 ## La prueba que sí puedo mostrar
 

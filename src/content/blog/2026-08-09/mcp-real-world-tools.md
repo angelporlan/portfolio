@@ -14,7 +14,10 @@ An agent can explain what it would do with a job application. Reading its data o
 
 MCP provides a common way to connect capabilities. Adopting the protocol does not finish the integration design; it provides a shared language to start from.
 
-![A client connects through MCP to a service, which keeps responsibility for access and business rules.](./cover-en.png)
+<figure class="concept-figure">
+<ol><li>Client</li><li>MCP</li><li>Service</li></ol>
+<figcaption>A client connects through MCP to a service, which keeps responsibility for access and business rules.</figcaption>
+</figure>
 
 ## What changed on July 28
 

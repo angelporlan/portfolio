@@ -7,6 +7,7 @@ lang: "es"
 draft: false
 translation: "2026-10-22/matchply-performance-before-after"
 cover: "./matchply-performance.png"
+artwork: "./paper-plane.webp"
 ---
 
 Matchply permite adaptar un CV con IA, seguir candidaturas y generar documentos PDF. A medida que crece el producto, también crece el trabajo que hace cada pantalla. En esta iteración revisé dónde se repetía ese trabajo y comparé la versión anterior con una build optimizada.

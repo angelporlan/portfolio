@@ -8,13 +8,17 @@ lang: "es"
 draft: false
 translation: "2026-10-18/regaining-control-matchply-code"
 cover: "./cover-es.png"
+artwork: "./untangled-code.webp"
 ---
 
 Matchply fue creciendo con ayuda de IA hasta que tuve que enfrentarme a una pregunta incómoda: cuánto del producto podía explicar sin pedir otra interpretación al agente.
 
 Había código que no entendía lo suficiente para modificarlo con confianza. Empecé a recortar, simplificar y avanzar por etapas. Recuperar el control consistía en poder relacionar una necesidad del usuario con las piezas que la resolvían y con la evidencia de que seguían funcionando.
 
-![Recortar, entender y crecer: tres pasos del mantenimiento de Matchply.](./cover-es.png)
+<figure class="concept-figure">
+<ol><li>Recortar</li><li>Entender</li><li>Crecer</li></ol>
+<figcaption>Recortar, entender y crecer: tres pasos del mantenimiento de Matchply.</figcaption>
+</figure>
 
 ## Primero, saber qué estaba manteniendo
 

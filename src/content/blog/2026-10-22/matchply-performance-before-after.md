@@ -7,6 +7,7 @@ lang: "en"
 draft: false
 translation: "2026-10-22/rendimiento-matchply-antes-despues"
 cover: "./matchply-performance-en.png"
+artwork: "./paper-plane.webp"
 ---
 
 Matchply helps candidates tailor a CV with AI, track applications and generate PDF documents. As the product grows, so does the work behind each screen. In this iteration I looked for repeated work and compared the previous version with an optimized production build.

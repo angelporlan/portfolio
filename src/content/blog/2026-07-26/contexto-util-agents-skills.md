@@ -14,7 +14,10 @@ Cuando una IA interpreta mal una tarea, mi primera reacción puede ser añadir o
 
 Quiero que el contexto ayude a encontrar la decisión correcta. Para eso necesita una estructura que yo también pueda mantener: qué es permanente, qué depende de la tarea y dónde está la evidencia actual.
 
-![Repositorio, contexto y tarea: las instrucciones deben unir el conocimiento del proyecto con el trabajo concreto.](./cover-es.png)
+<figure class="concept-figure">
+<ol><li>Repositorio</li><li>Contexto</li><li>Tarea</li></ol>
+<figcaption>Repositorio, contexto y tarea: las instrucciones deben unir el conocimiento del proyecto con el trabajo concreto.</figcaption>
+</figure>
 
 ## La noticia y su límite
 

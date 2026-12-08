@@ -15,7 +15,10 @@ That idea became Matchply. And today it's running in production, with real users
 
 Here's what it took to get there.
 
-![Real-time AI CV optimization in Matchply](./downloaded.gif)
+<figure>
+<video controls playsinline preload="none" width="1152" height="648" poster="/blog-media/matchply-demo.webp" aria-label="Real-time AI CV optimization in Matchply" src="/blog-media/matchply-demo.mp4"></video>
+<figcaption>Real-time AI CV optimization in Matchply</figcaption>
+</figure>
 
 ## The problem worth solving
 
