@@ -1,115 +1,225 @@
 ---
-const personalImageAlt = "Ángel Porlán";
-import LinkedInIcon from "@/components/icons/LinkedIn.astro";
-import MailIcon from "@/components/icons/Mail.astro";
-import SocialPill from "@/components/SocialPill.astro";
-import CV from "./icons/CV.astro";
+import { Image } from "astro:assets";
+import portrait from "../../public/fondoblanco.jpeg";
+import LinkedIn from "./icons/LinkedIn.astro";
 import GitHub from "./icons/GitHub.astro";
-import CodeIcon from "./gsap-decoration/CodeIcon.astro";
-import Badge from "./Badge.astro";
+import Mail from "./icons/Mail.astro";
+import CV from "./icons/CV.astro";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
-
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<script>
-  import { gsap } from "gsap";
-  import SplitType from "split-type";
-  const text = document.querySelector("h1");
-  const container = document.getElementById("container");
-
-  // animacion del titulo
-  gsap.from(text, {
-    y: -100,
-    opacity: 0,
-    rotation: "random(-80, 80)",
-    duration: 1.5,
-    ease: "back",
-    stagger: 0.15,
-  });
-
-  // animacion del texto
-  document.fonts.ready.then(() => {
-    gsap.set(container, { opacity: 1 });
-    let split = new SplitType("#animate-me", { types: "words" });
-
-    gsap.from(split.words, {
-      opacity: 0,
-      duration: 1,
-      ease: "sine.out",
-      stagger: 0.01,
-    });
-  });
-</script>
-
-<div class="max-w-xl">
-  <div class="flex gap-4 mb-4">
-    <div class="relative">
-      <img
-        class="rounded-full shadow-lg size-16"
-        style="width: 100px; height: 100px; object-fit: cover;"
-        src="/fondoazul.png"
-        alt={personalImageAlt}
-      />
-      <div class="absolute top-0 right-0">
-        <CodeIcon urlimage="/favicon.svg" />
-      </div>
-    </div>
-
-    <!-- <div class="flex flex-col justify-center">
-      <div class="flex items-center gap-2">
-        <a
-          href="https://linkedin.com/in/angelporlan"
-          target="_blank"
-          rel="noopener"
-          class="flex justify-center items-center"
-        >
-          <Badge>{t("badge.available")}</Badge>
-        </a>
-      </div>
-    </div> -->
+<div class="intro">
+  <div class="identity">
+    <p class="role">{t("hero.subtitle")}</p>
+    <h1 id="home-title">{t("hero.title")}</h1>
+    <p class="mobile-location">{t("hero.location")}</p>
   </div>
-
-  <div id="container">
-    <h1
-      class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
-    >
-      {t("hero.title")}
-    </h1>
-    <h2
-      class="text-xl font-semibold text-yellow-500 dark:text-yellow-200 mt-2"
-    >
-      {t("hero.subtitle")}
-    </h2>
-    <p
-      id="animate-me"
-      class="mt-6 text-lg text-gray-800 dark:text-gray-300 text-pretty"
-    >
-      <strong>{t("hero.description1")}</strong> {t("hero.description2")}
-    </p>
-    <p
-      class="mt-6 text-md text-gray-600 dark:text-gray-400 font-medium"
-    >
-      <span>📍 {t("hero.location")}</span>
-    </p>
-    <nav class="flex flex-wrap gap-4 mt-8">
-      <SocialPill href="mailto:angelporlandev@gmail.com">
-        <MailIcon class="size-4" />
-        {t("hero.contact")}
-      </SocialPill>
-      <SocialPill href="https://linkedin.com/in/angelporlan">
-        <LinkedInIcon class="size-4" />
-        LinkedIn
-      </SocialPill>
-      <SocialPill href="https://github.com/angelporlan">
-        <GitHub class="size-4" />
-        GitHub
-      </SocialPill>
-      <SocialPill href="/pdf/CV_Angel.pdf">
-        <CV class="size-4" />
-        CV
-      </SocialPill>
-    </nav>
+  <div class="summary">
+    <p class="lead">{t("hero.description")}</p>
+    <div class="actions">
+      <a class="primary" href="#proyectos">{t("hero.projects")} <span aria-hidden="true">↘</span></a>
+      <a class="secondary" href="mailto:angelporlandev@gmail.com"><Mail class="size-4" /> {t("hero.contact")}</a>
+    </div>
+    <div class="profiles">
+      <a href="https://github.com/angelporlan"><GitHub class="size-4" /> GitHub</a>
+      <a href="https://linkedin.com/in/angelporlan"><LinkedIn class="size-4" /> LinkedIn</a>
+      <a href="/pdf/CV_Angel.pdf"><CV class="size-4" /> {lang === "es" ? "Ver CV" : "View résumé"}</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <figure class="print">
+      <Image src={portrait} width={530} height={590} format="webp" quality={82} loading="eager" fetchpriority="high" alt={t("hero.title")} />
+      <figcaption>{t("hero.location")}</figcaption>
+    </figure>
   </div>
 </div>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 31%);
+    grid-template-areas: "identity photo" "summary photo";
+    gap: 1.2rem clamp(2rem, 7vw, 6rem);
+    padding-block: clamp(3.2rem, 7vw, 6rem) clamp(3.8rem, 8vw, 7rem);
+    align-items: center;
+  }
+  .identity {
+    grid-area: identity;
+    align-self: end;
+  }
+  .role {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
+    font-weight: 640;
+    color: var(--site-muted);
+  }
+  .role::before {
+    content: "";
+    width: 1.8rem;
+    height: 0.22rem;
+    background: #e4a126;
+  }
+  h1 {
+    margin-top: 0.6rem;
+    font-size: clamp(3.1rem, 7.3vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: -0.062em;
+    font-weight: 715;
+  }
+  .mobile-location {
+    display: none;
+  }
+  .summary {
+    grid-area: summary;
+    align-self: start;
+  }
+  .lead {
+    max-width: 46ch;
+    text-wrap: pretty;
+    color: var(--site-muted);
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.55;
+  }
+  .actions,
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .actions {
+    margin-top: 1.65rem;
+  }
+  .actions a {
+    display: inline-flex;
+    min-height: 46px;
+    gap: 0.65rem;
+    align-items: center;
+    padding: 0.65rem 1.2rem;
+    border-radius: 0.7rem;
+    font-size: 0.96rem;
+    font-weight: 690;
+  }
+  .primary {
+    color: #201a0e;
+    background: #f7bd56;
+  }
+  .primary:hover {
+    background: #ffcb75;
+  }
+  .primary span {
+    font-size: 1.2em;
+  }
+  .secondary {
+    color: var(--site-ink);
+    border: 1px solid var(--site-line);
+    background: var(--site-surface);
+  }
+  .secondary:hover {
+    border-color: var(--site-muted);
+  }
+  .profiles {
+    margin-top: 0.85rem;
+    gap: 1.15rem;
+  }
+  .profiles a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--site-muted);
+  }
+  .profiles a:hover {
+    color: var(--site-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+  .portrait {
+    grid-area: photo;
+    position: relative;
+    justify-self: center;
+    width: min(82%, 16.25rem);
+  }
+  .portrait::before {
+    content: "";
+    position: absolute;
+    inset: -8% -16%;
+    background: radial-gradient(#ab8f59 1px, transparent 1.5px) 0 0 / 11px 11px;
+    opacity: 0.48;
+    mask-image: radial-gradient(ellipse, black 44%, transparent 76%);
+  }
+  .print {
+    padding: 0.65rem 0.65rem 0;
+    background: #fffaf0;
+    color: #39342a;
+    border: 1px solid #d6cdbd;
+    position: relative;
+    transform: rotate(3deg);
+    box-shadow:
+      0.45rem 0.45rem 0 #e4ad4d,
+      0 10px 24px #201c141c;
+  }
+  .print img {
+    width: 100%;
+    aspect-ratio: 0.94;
+    object-fit: cover;
+    object-position: center 61%;
+    filter: grayscale(1) contrast(1.06);
+  }
+  figcaption {
+    padding: 0.65rem 0 0.72rem;
+    text-align: center;
+    font:
+      550 0.75rem/1.2 ui-monospace,
+      monospace;
+  }
+  @media (max-width: 680px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 19vw, 7rem);
+      grid-template-areas: "identity photo" "summary summary";
+      gap: 1.45rem 0.65rem;
+      padding-block: 2.8rem 3.4rem;
+    }
+    .identity {
+      align-self: center;
+    }
+    .role {
+      font-size: 0.78rem;
+    }
+    .role::before {
+      width: 0.9rem;
+    }
+    h1 {
+      font-size: clamp(2.48rem, 9.7vw, 4rem);
+      line-height: 1.03;
+    }
+    .portrait {
+      width: 100%;
+    }
+    .print {
+      padding: 3px;
+      box-shadow: 0.21rem 0.21rem 0 #e4ad4d;
+    }
+    figcaption {
+      display: none;
+    }
+    .mobile-location {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--site-muted);
+    }
+    .actions {
+      margin-top: 1.25rem;
+    }
+    .profiles {
+      margin-top: 0.45rem;
+    }
+  }
+</style>

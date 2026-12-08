@@ -1,180 +1,181 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
-import {
-  getLangFromUrl,
-  useTranslations,
-  useTranslatedPath,
-} from "../i18n/utils";
 import LanguagePicker from "./LanguagePicker.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "../i18n/utils";
 
-interface Props {
-  translatedUrl?: string;
-}
-
-const { translatedUrl } = Astro.props;
+interface Props { translatedUrl?: string }
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
-const translatePath = useTranslatedPath(lang);
-
-const navItems = [
-  {
-    title: t("nav.experience"),
-    label: "experiencia",
-    url: translatePath("/#experiencia"),
-  },
-  {
-    title: t("nav.projects"),
-    label: "proyectos",
-    url: translatePath("/#proyectos"),
-  },
-  {
-    title: t("nav.stack"),
-    label: "stack",
-    url: translatePath("/#stack"),
-  },
-  {
-    title: t("nav.about"),
-    label: "sobre-mi",
-    url: translatePath("/#sobre-mi"),
-  },
-  {
-    title: t("nav.blog"),
-    label: "blog",
-    url: translatePath("/blog"),
-  },
-  {
-    title: t("nav.contact"),
-    label: "contacto",
-    url: "mailto:angelporlandev@gmail.com",
-  },
+const path = useTranslatedPath(lang);
+const links = [
+  { title: t("nav.projects"), section: "proyectos", href: path("/#proyectos") },
+  { title: t("nav.experience"), section: "experiencia", href: path("/#experiencia") },
+  { title: t("nav.stack"), section: "stack", href: path("/#stack") },
+  { title: t("nav.about"), section: "sobre-mi", href: path("/#sobre-mi") },
+  { title: t("nav.blog"), section: "blog", href: path("/blog") },
+  { title: t("nav.contact"), section: "contacto", href: "mailto:angelporlandev@gmail.com" },
 ];
+const onBlog = Astro.url.pathname.includes("/blog");
 ---
-
-<header
-  class="fixed top-0 z-30 flex items-center justify-center w-full mx-auto mt-2 px-2 pointer-events-none"
->
-  <nav
-    class="pointer-events-auto flex items-center max-w-[calc(100vw-1rem)] sm:max-w-fit overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-2 sm:px-3 py-1 text-xs sm:text-sm font-medium rounded-full text-gray-700 dark:text-gray-200 justify-start sm:justify-center border border-gray-200/60 dark:border-white/10 shadow-sm backdrop-blur-md bg-white/80 dark:bg-[#121316]/80"
-  >
-    <div class="flex items-center gap-0.5 sm:gap-1 shrink-0 whitespace-nowrap">
-      {
-        navItems.map((link) => (
-          <a
-            class="relative block px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-full transition hover:text-blue-500 dark:hover:text-blue-400 shrink-0 whitespace-nowrap"
-            aria-label={link.label}
-            href={link.url}
-          >
-            {link.title}
-          </a>
-        ))
-      }
-      <div class="flex items-center pl-1 ml-0.5 sm:ml-1 border-l border-gray-300 dark:border-gray-700 shrink-0">
-        <ThemeToggle />
-        <LanguagePicker translatedUrl={translatedUrl} />
-      </div>
+<header class="site-header">
+  <nav aria-label={lang === "es" ? "Navegación principal" : "Main navigation"}>
+    <a class="brand" href={path("/")} aria-label={lang === "es" ? "Ángel Porlán, inicio" : "Ángel Porlán, home"}>AP<span>.</span></a>
+    <div class="desktop-links">
+      {links.map(({ title, section, href }) => <a data-astro-reload={onBlog || section === "blog"} data-nav-section={section} aria-current={onBlog && section === "blog" ? "page" : undefined} href={href}>{title}</a>)}
+    </div>
+    <div class="tools">
+      <LanguagePicker translatedUrl={Astro.props.translatedUrl} />
+      <ThemeToggle />
+      <details class="mobile-menu">
+        <summary>{lang === "es" ? "Menú" : "Menu"} <span class="bars" aria-hidden="true"></span></summary>
+        <div class="menu-links">
+          {links.map(({ title, section, href }) => <a data-astro-reload={onBlog || section === "blog"} data-nav-section={section} aria-current={onBlog && section === "blog" ? "page" : undefined} href={href}>{title}</a>)}
+        </div>
+      </details>
     </div>
   </nav>
 </header>
-
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section");
-    const navItems = document.querySelectorAll("header nav a");
-
-    const activeNavOnBlog = () => {
-      const isBlog = window.location.pathname.includes("/blog");
-      if (isBlog) {
-        navItems.forEach((item) => {
-          if (item.getAttribute("aria-label") === "blog") {
-            item.classList.add("text-blue-500");
-          } else {
-            item.classList.remove("text-blue-500");
-          }
-        });
-        return true;
-      }
-      return false;
-    };
-
-    const callback = (entries: any[]) => {
-      if (activeNavOnBlog()) return;
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-blue-500");
-            } else {
-              item.classList.remove("text-blue-500");
-            }
-          });
-        }
-      });
-    };
-
-    const isBlogActive = activeNavOnBlog();
-
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
-    });
-
-    if (!isBlogActive) {
-      sections.forEach((section) => {
-        observer.observe(section);
-      });
-    }
-
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect();
-      } else {
-        if (!window.location.pathname.includes("/blog")) {
-          sections.forEach((section) => {
-            observer.observe(section);
-          });
-        }
-      }
-    };
-  });
-</script>
-
 <style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    border-bottom: 1px solid var(--site-line);
+    background: var(--site-glass);
+    backdrop-filter: blur(14px);
+  }
   nav {
-    animation: nav-shadown 1s linear both;
-    animation-timeline: scroll();
-    animation-range: 0 100px;
+    position: relative;
+    width: min(70rem, calc(100% - clamp(2.5rem, 8vw, 8rem)));
+    margin: auto;
+    min-height: 4.1rem;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
   }
-
-  @keyframes nav-shadown {
-    0% {
-      background-color: transparent;
-      backdrop-filter: blur(0px);
-      border: 1px solid transparent;
-    }
-    to {
-      box-shadow:
-        0 5px 50px -5px rgba(0, 0, 0, 0.1),
-        0 0 0 1px rgba(0, 0, 0, 0.1);
-
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(10px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: auto;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 1.65rem;
+    line-height: 1;
+    letter-spacing: -0.095em;
+    font-weight: 850;
   }
-  :global(.dark) @keyframes nav-shadown {
-    0% {
-      background-color: transparent;
-      backdrop-filter: blur(0px);
+  .brand span {
+    color: #b27811;
+  }
+  .desktop-links,
+  .tools {
+    display: flex;
+    align-items: center;
+  }
+  a[data-nav-section],
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.72rem;
+    color: var(--site-muted);
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+  a[data-nav-section]:is(:hover, [aria-current]) {
+    color: var(--site-ink);
+    text-decoration: underline;
+    text-decoration-color: #d99a31;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4rem;
+  }
+  .tools {
+    border-left: 1px solid var(--site-line);
+    padding-left: 0.55rem;
+  }
+  .mobile-menu {
+    display: none;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    gap: 0.55rem;
+    color: var(--site-ink);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .bars {
+    display: inline-block;
+    width: 1rem;
+    height: 0.6rem;
+    border-block: 2px solid currentColor;
+  }
+  .menu-links {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    right: 0;
+    left: 0;
+    padding: 0.5rem;
+    border: 1px solid var(--site-line);
+    border-radius: 0.85rem;
+    background: var(--site-surface);
+    box-shadow: 0 12px 28px #151c251a;
+  }
+  .menu-links a {
+    border-radius: 0.45rem;
+  }
+  .menu-links a:hover {
+    background: var(--site-bg);
+  }
+  @media (max-width: 830px) {
+    nav {
+      min-height: 3.65rem;
     }
-    to {
-      box-shadow:
-        0 10px 40px -10px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(255, 255, 255, 0.1);
-
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(10px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .desktop-links {
+      display: none;
+    }
+    .tools {
+      border: 0;
+      padding: 0;
+    }
+    .mobile-menu {
+      display: block;
     }
   }
 </style>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const header = document.querySelector<HTMLElement>(".site-header");
+    const menu = header?.querySelector("details");
+    if (!header || !menu) return;
+    const lifecycle = new AbortController();
+    const { signal } = lifecycle;
+    document.addEventListener("click", (event) => {
+      if (event.target instanceof Element && (!menu.contains(event.target) || event.target.closest("a"))) menu.open = false;
+    }, { signal });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    }, { signal });
+
+    const links = header.querySelectorAll<HTMLElement>("[data-nav-section]");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links) {
+          if (link.dataset.navSection === entry.target.id) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      }
+    }, { rootMargin: "-14% 0px -84% 0px" });
+    document.querySelectorAll(".home > section[id]").forEach(section => observer.observe(section));
+    document.addEventListener("astro:before-swap", () => {
+      lifecycle.abort();
+      observer.disconnect();
+    }, { once: true });
+  });
+</script>

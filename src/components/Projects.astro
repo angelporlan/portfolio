@@ -92,9 +92,9 @@ const PROJECTS_ES = [
   {
     featured: true,
     title: "Matchply",
-    subtitle: "SaaS de IA para optimización de CVs y tracking de candidaturas",
+    subtitle: "Adaptación de CV y seguimiento de candidaturas",
     description:
-      "Plataforma inteligente que optimiza currículums automáticamente a partir de ofertas de empleo. Analiza la oferta en tiempo real mediante modelos de lenguaje, adapta el perfil del candidato de forma estratégica y facilita el seguimiento completo del proceso de postulación con generación de PDFs concurrentes y persistencia optimizada en PostgreSQL.",
+      "Importa tu CV y una oferta de empleo. Matchply propone cambios que puedes revisar línea a línea antes de exportar el PDF y te ayuda a seguir cada candidatura.",
     highlights: [
       "Optimización de consultas (-37.5% SELECTs en producción)",
       "Orquestación de agentes y evaluación de prompts RAG",
@@ -114,7 +114,7 @@ const PROJECTS_ES = [
     title: "LeadOn",
     subtitle: "CRM inteligente con IA para gestión de clientes y automatización de ventas",
     description:
-      "Plataforma SaaS en producción con usuarios de pago orientada a la gestión comercial y automatización de flujos de clientes para freelancers y equipos de ventas. Co-fundado junto a Álvaro Vela (Sales), donde lidero la ingeniería de producto y la arquitectura: backend en Node/Express con colas asíncronas BullMQ y Redis, cliente móvil en Expo/React Native con sincronización offline-first, pagos vía Stripe Connect, OAuth 2.0 y servidor MCP para extender las capacidades con agentes de IA.",
+      "CRM para freelancers y equipos de ventas que reúne clientes, seguimientos y cobros en la web y el móvil. Lo cofundé con Álvaro Vela y lidero la ingeniería de producto, desde la sincronización sin conexión hasta la integración con agentes de IA.",
     highlights: [
       "SaaS en producción real con usuarios activos de pago (leadonservice.com)",
       "Arquitectura backend distribuida con colas asíncronas BullMQ y Redis",
@@ -149,9 +149,9 @@ const PROJECTS_EN = [
   {
     featured: true,
     title: "Matchply",
-    subtitle: "AI-Powered SaaS for Resume Optimization & Job Pipeline Tracking",
+    subtitle: "Résumé tailoring and application tracking",
     description:
-      "Intelligent platform that automatically optimizes resumes based on job postings. It analyzes requirements in real-time using LLMs, strategically tailors candidate profiles, and provides end-to-end application tracking with concurrent PDF generation and optimized PostgreSQL persistence.",
+      "Import your résumé and a job posting. Matchply suggests edits you can review line by line before exporting the PDF, then helps you track the application.",
     highlights: [
       "Database query reduction (-37.5% SELECT overhead)",
       "Multi-agent orchestration & RAG prompt evaluation",
@@ -171,7 +171,7 @@ const PROJECTS_EN = [
     title: "LeadOn",
     subtitle: "AI-Driven CRM for Freelancers & Commercial Sales Automation",
     description:
-      "Commercial SaaS platform with paying users designed for sales cycle acceleration and automated lead workflows. Co-founded with Álvaro Vela (Head of Sales), where I serve as Product Engineer leading the end-to-end architecture: Node/Express backend with BullMQ and Redis task queues, cross-platform Expo/React Native mobile app with offline-first synchronization, Stripe Connect payments, OAuth 2.0, and native MCP server for AI agent integration.",
+      "A CRM for freelancers and sales teams that brings customer records, follow-ups and payments together on web and mobile. I co-founded it with Álvaro Vela and lead product engineering, from offline sync to AI agent integration.",
     highlights: [
       "Live commercial SaaS with active paying clients (leadonservice.com)",
       "Distributed backend architecture with BullMQ queues and Redis",
@@ -205,24 +205,11 @@ const PROJECTS_EN = [
 const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
 ---
 
-<div class="flex flex-col gap-y-12">
+<div class="flex flex-col gap-y-6">
   {
     PROJECTS.map(
       ({ featured, image, imageAlt, hasPaperPlane, title, subtitle, description, highlights, tags, link, github, caseStudy, isMockup }) => (
-        <article
-          class={`relative rounded-2xl transition duration-300 p-6 md:p-8 ${
-            featured
-              ? "bg-gradient-to-b from-amber-500/5 via-transparent to-transparent border-2 border-amber-500/30 dark:border-amber-400/20 shadow-xl dark:shadow-amber-950/10"
-              : "border border-gray-200 dark:border-gray-800/80 bg-white/40 dark:bg-gray-900/30 hover:border-gray-300 dark:hover:border-gray-700 shadow-sm"
-          }`}
-        >
-          {featured && (
-            <div class="mb-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wide uppercase bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
-              <Sparkles class="size-3.5" />
-              {t("projects.featured")}
-            </div>
-          )}
-
+        <article class:list={["project-card", { featured }]}>
           {isMockup || title.includes("Autonomous Software Factory") ? (
             /* Autonomous Software Factory: Always 1 column layout for maximum breathing room */
             <div class="flex flex-col gap-6 w-full">
@@ -231,7 +218,7 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
                   {title}
                 </h3>
                 {subtitle && (
-                  <p class="text-sm font-medium text-amber-600 dark:text-amber-400 mt-1">
+                  <p class="text-sm font-medium text-amber-800 dark:text-amber-300 mt-1">
                     {subtitle}
                   </p>
                 )}
@@ -295,12 +282,12 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
             /* LeadOn & Matchply: 2-column on desktop, full image display, zoom on click */
             <div class="flex flex-col gap-8 md:flex-row md:items-start">
               <div class="w-full md:w-1/2">
-                <div
-                  class:list={["project-image-trigger group relative overflow-hidden rounded-xl border border-gray-200/80 dark:border-gray-800 bg-[#0e1015] shadow-md cursor-zoom-in", { "matchply-art": hasPaperPlane }]}
+                <button
+                  type="button"
+                  class:list={["project-image-trigger block w-full group relative overflow-hidden rounded-xl border border-gray-200/80 dark:border-gray-800 bg-[#0e1015] shadow-md cursor-zoom-in", { "matchply-art": hasPaperPlane }]}
                   data-modal-image={image}
                   data-modal-title={title}
-                  role="button"
-                  tabindex="0"
+                  aria-haspopup="dialog"
                   aria-label={lang === "en" ? `Expand ${title} preview` : `Ver captura completa de ${title}`}
                 >
                   <img
@@ -312,7 +299,7 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
                     src={image}
                   />
                   <!-- Zoom overlay badge -->
-                  <div class:list={["absolute inset-0 flex pointer-events-none transition-colors", hasPaperPlane ? "items-end justify-end p-2" : "items-center justify-center group-hover:bg-black/25"]}>
+                  <span class:list={["absolute inset-0 flex pointer-events-none transition-colors", hasPaperPlane ? "items-end justify-end p-2" : "items-center justify-center group-hover:bg-black/25"]}>
                     <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/80 text-white text-xs font-medium backdrop-blur-md shadow-xl opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-1 group-hover:translate-y-0 border border-white/10">
                       <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="11" cy="11" r="8"></circle>
@@ -322,8 +309,8 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
                       </svg>
                       <span>{lang === "en" ? "Click to expand" : "Ampliar captura"}</span>
                     </span>
-                  </div>
-                </div>
+                  </span>
+                </button>
               </div>
 
               <div class="w-full md:w-1/2 flex flex-col justify-between">
@@ -332,7 +319,7 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
                     {title}
                   </h3>
                   {subtitle && (
-                    <p class="text-sm font-medium text-amber-600 dark:text-amber-400 mt-1">
+                    <p class="text-sm font-medium text-amber-800 dark:text-amber-300 mt-1">
                       {subtitle}
                     </p>
                   )}
@@ -353,36 +340,19 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
                   </p>
 
                   {highlights && highlights.length > 0 && (
-                    <ul class="mt-4 space-y-1.5 text-xs md:text-sm text-gray-600 dark:text-gray-400">
-                      {highlights.map((item) => (
-                        <li class="flex items-center gap-2">
-                          <span class="text-amber-500 font-bold">›</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    <details class="project-details">
+                      <summary>{lang === "en" ? "Technical details" : "Detalles técnicos"}</summary>
+                      <ul class="mt-2 list-disc pl-5 space-y-1 text-sm text-gray-700 dark:text-gray-300">
+                        {highlights.map((item) => <li>{item}</li>)}
+                      </ul>
+                    </details>
                   )}
                 </div>
 
-                <footer class="flex flex-wrap items-center justify-start mt-6 gap-3">
-                  {caseStudy && (
-                    <LinkButton href={caseStudy} class="border-amber-500/30 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10">
-                      <Book class="size-4" />
-                      {t("projects.case_study")}
-                    </LinkButton>
-                  )}
-                  {link && (
-                    <LinkButton href={link}>
-                      <Link class="size-4" />
-                      Preview
-                    </LinkButton>
-                  )}
-                  {github && (
-                    <LinkButton href={github}>
-                      <GitHub class="size-4" />
-                      Code
-                    </LinkButton>
-                  )}
+                <footer class="project-actions">
+                  {link && <a class="visit" href={link} target="_blank" rel="noopener noreferrer">{lang === "en" ? "Visit" : "Visitar"} {title} <span aria-hidden="true">↗</span></a>}
+                  {caseStudy && <a href={caseStudy}>{t("projects.case_study")}</a>}
+                  {github && <a href={github} target="_blank" rel="noopener noreferrer"><GitHub class="size-4" /> GitHub</a>}
                 </footer>
               </div>
             </div>
@@ -413,17 +383,7 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
   </div>
 </div>
 
-<!-- Fullscreen Image Modal / Lightbox -->
-<div
-  id="project-image-modal"
-  class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-8 transition-opacity duration-300 select-none"
-  role="dialog"
-  aria-modal="true"
-  aria-hidden="true"
->
-  <!-- Backdrop Click Area -->
-  <div id="project-modal-backdrop" class="absolute inset-0 cursor-zoom-out"></div>
-
+<dialog id="project-image-modal" aria-labelledby="project-modal-caption">
   <!-- Close Button -->
   <button
     type="button"
@@ -452,9 +412,76 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
     >
     </div>
   </div>
-</div>
+</dialog>
 
 <style>
+  .project-card {
+    padding: clamp(1rem, 3vw, 2rem);
+    background: var(--site-surface);
+    border: 1px solid var(--site-line);
+    border-radius: 1.15rem;
+  }
+  .project-card.featured {
+    box-shadow: 0 4px 16px #151c2508;
+  }
+  .project-details {
+    margin-top: 0.75rem;
+  }
+  .project-details summary {
+    width: fit-content;
+    min-height: 44px;
+    align-content: center;
+    cursor: pointer;
+    font-size: 0.87rem;
+    font-weight: 650;
+    color: var(--site-muted);
+  }
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 1rem;
+    margin-top: 0.7rem;
+  }
+  .project-actions a {
+    display: inline-flex;
+    gap: 0.45rem;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-underline-offset: 0.25rem;
+  }
+  .project-actions a:hover {
+    text-decoration: underline;
+  }
+  .project-actions .visit {
+    background: var(--site-ink);
+    color: var(--site-bg);
+    padding: 0 0.95rem;
+    border-radius: 0.65rem;
+  }
+  #project-image-modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 1rem;
+    background: transparent;
+    color: white;
+  }
+  #project-image-modal[open] {
+    display: grid;
+    place-items: center;
+  }
+  #project-image-modal::backdrop {
+    background: rgb(0 0 0 / 86%);
+    backdrop-filter: blur(6px);
+  }
+
   .matchply-art::after {
     content: "";
     position: absolute;
@@ -469,71 +496,70 @@ const PROJECTS = lang === "en" ? PROJECTS_EN : PROJECTS_ES;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .project-image-trigger.matchply-art:is(:hover, :focus-visible)::after,
-    #project-image-modal[aria-hidden="false"] .matchply-art::after {
+    .project-image-trigger.matchply-art:is(
+        :hover,
+        :focus-visible,
+        [data-in-flight]
+      )::after,
+    #project-image-modal[open] .matchply-art::after {
       animation: paper-flight 2.8s ease-in-out;
     }
 
     @keyframes paper-flight {
-      45% { transform: translate(35%, -85%) rotate(-24deg); }
-      72% { transform: translate(18%, -42%) rotate(-8deg); }
+      45% {
+        transform: translate(40%, -160%) rotate(-24deg);
+      }
+      72% {
+        transform: translate(21%, -64%) rotate(-8deg);
+      }
     }
   }
 </style>
 
 <script>
-  function setupImageModal() {
-    const modal = document.getElementById("project-image-modal");
-    const modalImg = document.getElementById("project-modal-img") as HTMLImageElement | null;
-    const modalCaption = document.getElementById("project-modal-caption");
-    const modalClose = document.getElementById("project-modal-close");
-    const modalBackdrop = document.getElementById("project-modal-backdrop");
-    const triggers = document.querySelectorAll<HTMLElement>(".project-image-trigger");
+  document.addEventListener("astro:page-load", () => {
+    const modal = document.querySelector<HTMLDialogElement>("#project-image-modal");
+    const modalImg = modal?.querySelector<HTMLImageElement>("#project-modal-img");
+    const caption = modal?.querySelector("#project-modal-caption");
+    if (!modal || !modalImg || !caption) return;
 
-    if (!modal || !modalImg) return;
-
-    function openModal(trigger: HTMLElement) {
-      const { modalImage: src, modalTitle: title = "" } = trigger.dataset;
-      if (!modal || !modalImg || !src) return;
-      modalImg.parentElement?.classList.toggle("matchply-art", trigger.classList.contains("matchply-art"));
-      modalImg.src = src;
-      modalImg.alt = trigger.querySelector("img")?.alt || title;
-      if (modalCaption) modalCaption.textContent = title;
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeModal() {
-      if (!modal || !modalImg) return;
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      modal.setAttribute("aria-hidden", "true");
-      modalImg.removeAttribute("src");
-      document.body.style.overflow = "";
-    }
-
-    triggers.forEach((trigger) => {
-      trigger.addEventListener("click", () => openModal(trigger));
-      trigger.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openModal(trigger);
-        }
+    document.querySelectorAll<HTMLButtonElement>(".project-image-trigger").forEach(trigger => {
+      trigger.addEventListener("click", () => {
+        const { modalImage, modalTitle } = trigger.dataset;
+        if (!modalImage) return;
+        modalImg.parentElement?.classList.toggle("matchply-art", trigger.classList.contains("matchply-art"));
+        modalImg.src = modalImage;
+        modalImg.alt = trigger.querySelector("img")?.alt || "";
+        caption.textContent = modalTitle || "";
+        modal.showModal();
+        document.body.style.overflow = "hidden";
       });
     });
-
-    if (modalClose) modalClose.addEventListener("click", closeModal);
-    if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
-        closeModal();
-      }
+    modal.querySelector("#project-modal-close")?.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+    modal.addEventListener("close", () => {
+      modalImg.removeAttribute("src");
+      document.body.style.overflow = "";
     });
-  }
 
-  setupImageModal();
-  document.addEventListener("astro:after-swap", setupImageModal);
+    const preview = document.querySelector<HTMLElement>(".project-image-trigger.matchply-art");
+    if (!preview || !("IntersectionObserver" in window)) return;
+    let seen = false;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          seen = false;
+          preview.removeAttribute("data-in-flight");
+        } else if (!seen && entry.intersectionRatio >= 0.6) {
+          seen = true;
+          preview.setAttribute("data-in-flight", "");
+        }
+      }
+    }, { threshold: [0, 0.6] });
+    preview.addEventListener("animationend", event => {
+      if (event.pseudoElement === "::after") preview.removeAttribute("data-in-flight");
+    });
+    observer.observe(preview);
+    document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+  });
 </script>

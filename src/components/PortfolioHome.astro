@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "./Hero.astro";
+import Projects from "./Projects.astro";
+import Experience from "./Experience.astro";
+import Stack from "./Stack.astro";
+import AboutMe from "./AboutMe.astro";
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const sections = [
+  { id: "proyectos", title: t("section.projects"), Content: Projects },
+  { id: "experiencia", title: t("section.experience"), Content: Experience },
+  { id: "stack", title: t("section.stack"), Content: Stack },
+  { id: "sobre-mi", title: t("section.about"), Content: AboutMe },
+];
+---
+<Layout
+  title={lang === "es" ? "Ángel Porlán — Desarrollo full stack e IA" : "Ángel Porlán — Full-stack development and AI"}
+  description={t("hero.description")}
+>
+  <main class="home">
+    <section id="inicio" aria-labelledby="home-title"><Hero /></section>
+    {sections.map(({ id, title, Content }) => (
+      <section id={id} class="home-section" aria-labelledby={`title-${id}`}>
+        <h2 id={`title-${id}`}>{title}</h2>
+        <Content />
+      </section>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  .home {
+    width: min(70rem, calc(100% - clamp(2.5rem, 8vw, 8rem)));
+    margin-inline: auto;
+  }
+  .home-section {
+    scroll-margin-top: 5.5rem;
+    margin-bottom: clamp(4rem, 8vw, 7rem);
+  }
+  .home-section > h2 {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.9rem, 3.8vw, 3rem);
+    line-height: 1.1;
+    font-weight: 720;
+    letter-spacing: -0.055em;
+  }
+  .home-section > h2::after {
+    content: "";
+    height: 1px;
+    background: var(--site-line);
+    flex: 1;
+  }
+</style>
